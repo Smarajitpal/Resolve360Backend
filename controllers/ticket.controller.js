@@ -13,7 +13,7 @@ exports.createTicket = async (req, res) => {
 exports.getTickets = async (req, res) => {
   try {
     const filters = req.query;
-    const tickets = await Ticket.find(filters).populate("assigneeId teamId");
+    const tickets = await Ticket.find(filters).populate("teamId");
     res.json(tickets);
   } catch (err) {
     res.status(500).json({ error: err.message });
@@ -22,9 +22,7 @@ exports.getTickets = async (req, res) => {
 
 exports.getTicketById = async (req, res) => {
   try {
-    const ticket = await Ticket.findById(req.params.id).populate(
-      "assigneeId teamId"
-    );
+    const ticket = await Ticket.findById(req.params.id).populate("teamId");
     if (!ticket) {
       return res.status(404).json({ error: "Ticket not found" });
     }
